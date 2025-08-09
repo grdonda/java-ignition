@@ -44,7 +44,7 @@ public class Conta {
         this.verificarSeOValorEhZeroOuNegativo(valor);
 
         if (this.saldo - valor < 0) {
-            throw new IllegalArgumentException("Saldo insuficiente para saque!");
+            throw new IllegalArgumentException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
         }
 
         this.saldo -= valor;
@@ -56,7 +56,7 @@ public class Conta {
 
     private void verificarSeOValorEhZeroOuNegativo(double valor) throws IllegalArgumentException {
         if (valor <= 0) {
-            throw new IllegalArgumentException("Valor não pode ser negativo ou zero!");
+            throw new IllegalArgumentException(ContaEnum.VALOR_NEGATIVO.getDescricao());
         }
     }
 }
