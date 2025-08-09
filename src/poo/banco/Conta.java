@@ -23,4 +23,15 @@ public class Conta {
         }
         this.saldo -= valor;
     }
+
+    public void sacar(double valor, double taxa) throws IllegalArgumentException {
+        if (valor <= 0 || taxa < 0) {
+            throw new IllegalArgumentException("Valor de saque ou taxa não pode ser negativo ou zero!");
+        }
+        double valorTotal = valor + taxa;
+        if (this.saldo - valorTotal < 0) {
+            throw new IllegalArgumentException("Saldo insuficiente para saque com taxa!");
+        }
+        this.saldo -= valorTotal;
+    }
 }
