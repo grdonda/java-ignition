@@ -7,4 +7,7 @@ public class Conta {
     public int numero;
     public double saldo;
 
+    public void depositar(double valor) {
+        this.saldo += valor;
+    }
 }
