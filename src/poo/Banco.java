@@ -18,6 +18,8 @@ public class Banco {
         contaGiovanni.numero = 56789;
         contaGiovanni.saldo = 1000.0;
 
+        contaGiovanni.depositar(10_000);
+
         System.out.println("Conta de Giovanni:" + contaGiovanni.titular.nome);
     }
 }
