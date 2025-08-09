@@ -1,4 +1,4 @@
-package poo.banco;
+package br.com.grdonda.poo.banco;
 
 public class Conta {
     // propriedades da conta

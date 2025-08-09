@@ -1,4 +1,4 @@
-package programas;
+package br.com.grdonda.programas;
 
 public class CalculadoraJurosCompostosMeta {
 
@@ -8,7 +8,7 @@ public class CalculadoraJurosCompostosMeta {
         double taxaJurosMensal = 0.8;
         double valorMeta = 20_000;
         int mes = 0;
-        
+
         while (valorAcumulado < valorMeta) {
             mes++;
             System.out.print("Mes: " + mes);

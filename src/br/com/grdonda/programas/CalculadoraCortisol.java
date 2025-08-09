@@ -1,4 +1,4 @@
-package programas;
+package br.com.grdonda.programas;
 
 public class CalculadoraCortisol {
 

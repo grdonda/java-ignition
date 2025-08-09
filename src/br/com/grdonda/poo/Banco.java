@@ -1,7 +1,7 @@
-package poo;
+package br.com.grdonda.poo;
 
-import poo.banco.Conta;
-import poo.banco.Pessoa;
+import br.com.grdonda.poo.banco.Conta;
+import br.com.grdonda.poo.banco.Pessoa;
 
 public class Banco {
 
