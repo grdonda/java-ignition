@@ -2,7 +2,7 @@ package poo.banco;
 
 public class Conta {
     // propriedades da conta
-    String nomeTitular;
+    Pessoa titular;
     int agencia;
     int numero;
     double saldo;
