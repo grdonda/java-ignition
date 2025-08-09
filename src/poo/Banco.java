@@ -13,16 +13,13 @@ public class Banco {
         titularGiovanni.cpf = "123.456.789-00";
 
         Conta contaGiovanni = new Conta();
-        contaGiovanni.titular = titularGiovanni;
-        contaGiovanni.agencia = 1234;
-        contaGiovanni.numero = 56789;
-        contaGiovanni.saldo = 1000.0;
+        contaGiovanni.setTitular(titularGiovanni);
+        contaGiovanni.setAgencia(1234);
+        contaGiovanni.setNumero(56789);
 
         contaGiovanni.depositar(10_000);
 
-        contaGiovanni.saldo = 0; // xiii, ferrou o esquema aqui !!!
-
-        System.out.println("Conta de Giovanni:" + contaGiovanni.titular.nome);
-        System.out.println("Saldo: " + contaGiovanni.saldo);
+        System.out.println("Conta de Giovanni:" + contaGiovanni.getTitular().nome);
+        System.out.println("Saldo: " + contaGiovanni.getSaldo());
     }
 }
