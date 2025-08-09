@@ -8,9 +8,9 @@ public class Banco {
     public static void main(String args[]) {
 
         Pessoa titularGiovanni = new Pessoa();
-        titularGiovanni.nome = "Giovanni";
-        titularGiovanni.idade = 30;
-        titularGiovanni.cpf = "123.456.789-00";
+        titularGiovanni.setNome("Giovanni");
+        titularGiovanni.setIdade(30);
+        titularGiovanni.setCpf("123.456.789-00");
 
         Conta contaGiovanni = new Conta();
         contaGiovanni.setTitular(titularGiovanni);
@@ -19,7 +19,7 @@ public class Banco {
 
         contaGiovanni.depositar(10_000);
 
-        System.out.println("Conta de Giovanni:" + contaGiovanni.getTitular().nome);
+        System.out.println("Conta de Giovanni:" + contaGiovanni.getTitular().getNome());
         System.out.println("Saldo: " + contaGiovanni.getSaldo());
     }
 }
