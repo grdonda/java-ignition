@@ -2,10 +2,38 @@ package poo.banco;
 
 public class Conta {
     // propriedades da conta
-    public Pessoa titular;
-    public int agencia;
-    public int numero;
-    public double saldo;
+    private Pessoa titular;
+    private int agencia;
+    private int numero;
+    private double saldo;
+
+    public Pessoa getTitular() {
+        return this.titular;
+    }
+
+    public void setTitular(Pessoa titular) {
+        this.titular = titular;
+    }
+
+    public int getAgencia() {
+        return this.agencia;
+    }
+
+    public void setAgencia(int agencia) {
+        this.agencia = agencia;
+    }
+
+    public int getNumero() {
+        return this.numero;
+    }
+
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
+
+    public double getSaldo() {
+        return this.saldo;
+    }
 
     public void depositar(double valor) throws IllegalArgumentException {
         this.verificarSeOValorEhZeroOuNegativo(valor);
