@@ -1,11 +1,27 @@
 package br.com.grdonda.poo.banco;
 
+import java.util.Objects;
+
 public class Conta {
     // propriedades da conta
     private Pessoa titular;
     private int agencia;
     private int numero;
-    private double saldo;
+    private double saldo = 0;
+
+    // construtor
+    public Conta(Pessoa titular, int agencia, int numero) {
+        Objects.requireNonNull(titular, ContaEnum.TITULAR_AUSENTE.getDescricao());
+
+        this.verificarSeOValorEhZeroOuNegativo(agencia, ContaEnum.CONTA_AGENCIA_INEXISTENTE);
+        this.verificarSeOValorEhZeroOuNegativo(numero, ContaEnum.CONTA_NUMERO_INEXISTENTE);
+
+        this.titular = titular;
+        this.agencia = agencia;
+        this.numero = numero;
+    }
+
+    public Conta(){}
 
     public Pessoa getTitular() {
         return this.titular;
@@ -36,12 +52,12 @@ public class Conta {
     }
 
     public void depositar(double valor) throws IllegalArgumentException {
-        this.verificarSeOValorEhZeroOuNegativo(valor);
+        this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
         this.saldo += valor;
     }
 
     public void sacar(double valor) throws IllegalArgumentException {
-        this.verificarSeOValorEhZeroOuNegativo(valor);
+        this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
 
         if (this.saldo - valor < 0) {
             throw new IllegalArgumentException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
@@ -54,9 +70,9 @@ public class Conta {
         this.sacar(valor + taxa);
     }
 
-    private void verificarSeOValorEhZeroOuNegativo(double valor) throws IllegalArgumentException {
+    private void verificarSeOValorEhZeroOuNegativo(double valor, ContaEnum mensagem) throws IllegalArgumentException {
         if (valor <= 0) {
-            throw new IllegalArgumentException(ContaEnum.VALOR_NEGATIVO.getDescricao());
+            throw new IllegalArgumentException(mensagem.getDescricao());
         }
     }
 }
