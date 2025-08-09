@@ -20,6 +20,9 @@ public class Banco {
 
         contaGiovanni.depositar(10_000);
 
+        contaGiovanni.saldo = 0; // xiii, ferrou o esquema aqui !!!
+
         System.out.println("Conta de Giovanni:" + contaGiovanni.titular.nome);
+        System.out.println("Saldo: " + contaGiovanni.saldo);
     }
 }
