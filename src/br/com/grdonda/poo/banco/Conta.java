@@ -51,6 +51,10 @@ public class Conta {
         return this.saldo;
     }
 
+    public double getSaldoDisponivel() {
+        return getSaldo();
+    }
+
     public void depositar(double valor) throws IllegalArgumentException {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
         this.saldo += valor;
@@ -59,7 +63,7 @@ public class Conta {
     public void sacar(double valor) throws IllegalArgumentException {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
 
-        if (this.saldo - valor < 0) {
+        if (getSaldoDisponivel() - valor < 0) {
             throw new IllegalArgumentException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
         }
 
