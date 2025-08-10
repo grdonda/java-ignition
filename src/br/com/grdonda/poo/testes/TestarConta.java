@@ -2,6 +2,7 @@ package br.com.grdonda.poo.testes;
 
 import br.com.grdonda.poo.banco.CaixaEletronico;
 import br.com.grdonda.poo.banco.Conta;
+import br.com.grdonda.poo.banco.ContaCorrente;
 import br.com.grdonda.poo.banco.Pessoa;
 
 public class TestarConta {
@@ -12,7 +13,7 @@ public class TestarConta {
         titularGiovanni.setIdade(30);
         titularGiovanni.setCpf("123.456.789-00");
 
-        Conta contaGiovanni = new Conta(); // normal
+        Conta contaGiovanni = new ContaCorrente(); // normal
         contaGiovanni.setTitular(titularGiovanni);
         contaGiovanni.setAgencia(1234);
         contaGiovanni.setNumero(56789);
