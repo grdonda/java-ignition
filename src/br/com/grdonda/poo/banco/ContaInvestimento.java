@@ -6,4 +6,11 @@ public class ContaInvestimento extends Conta{
         super(pessoa, agencia, numero);
     }
 
+    public void creditarRendimentos(double percentual) {
+        double rendimento = this.getSaldo() * percentual / 100;
+        this.depositar(rendimento);
+    }
+
+    
+
 }
