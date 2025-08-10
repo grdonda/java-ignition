@@ -7,17 +7,17 @@ import br.com.grdonda.poo.banco.model.Pessoa;
 public class TestarContaEspecial {
 
     public static void main(String[] args) {
-        Pessoa titularSophia = new Pessoa();
-        titularSophia.setNome("Sophia");
-        titularSophia.setIdade(14);
-        titularSophia.setCpf("123.456.789-00");
+        Pessoa titular = new Pessoa();
+        titular.setNome("Sophia");
+        titular.setIdade(14);
+        titular.setCpf("123.456.789-00");
 
-        ContaEspecial contaEspecialSophia = new ContaEspecial(titularSophia, 123, 456, 250);
-        contaEspecialSophia.setChequeEspecial(1_000);
-        contaEspecialSophia.depositar(1_000);
-        contaEspecialSophia.sacar(1_500);
+        ContaEspecial contaEspecial = new ContaEspecial(titular, 123, 456, 250);
+        contaEspecial.setChequeEspecial(1_000);
+        contaEspecial.depositar(1_000);
+        contaEspecial.sacar(1_500);
 
         CaixaEletronico caixaEletronico = new CaixaEletronico();
-        caixaEletronico.imprimirSaldo(contaEspecialSophia);
+        caixaEletronico.imprimirSaldo(contaEspecial);
     }
 }

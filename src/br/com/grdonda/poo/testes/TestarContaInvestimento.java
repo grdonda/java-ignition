@@ -7,12 +7,12 @@ import br.com.grdonda.poo.banco.model.Pessoa;
 public class TestarContaInvestimento {
 
     public static void main(String[] args) {
-        Pessoa titularDulce = new Pessoa();
-        titularDulce.setNome("Dulce");
-        titularDulce.setIdade(30);
-        titularDulce.setCpf("123.456.789-00");
+        Pessoa titular = new Pessoa();
+        titular.setNome("Dulce");
+        titular.setIdade(30);
+        titular.setCpf("123.456.789-00");
 
-        ContaInvestimento contaInvestimento = new ContaInvestimento(titularDulce, 123, 456); // conta investimento
+        ContaInvestimento contaInvestimento = new ContaInvestimento(titular, 123, 456);
         contaInvestimento.depositar(100);
         contaInvestimento.creditarRendimentos(2.5);
 
