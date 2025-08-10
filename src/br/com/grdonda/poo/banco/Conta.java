@@ -2,14 +2,13 @@ package br.com.grdonda.poo.banco;
 
 import java.util.Objects;
 
-public class Conta {
-    // propriedades da conta
+public abstract class Conta {
+
     private Pessoa titular;
     private int agencia;
     private int numero;
     private double saldo = 0;
 
-    // construtor
     public Conta(Pessoa titular, int agencia, int numero) {
         Objects.requireNonNull(titular, ContaEnum.TITULAR_AUSENTE.getDescricao());
 
@@ -21,7 +20,8 @@ public class Conta {
         this.numero = numero;
     }
 
-    public Conta(){}
+    public Conta() {
+    }
 
     public Pessoa getTitular() {
         return this.titular;
