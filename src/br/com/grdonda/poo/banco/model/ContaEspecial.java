@@ -1,5 +1,7 @@
 package br.com.grdonda.poo.banco.model;
 
+import br.com.grdonda.poo.banco.abstratas.Conta;
+
 public class ContaEspecial extends Conta {
 
     private double chequeEspecial = 1000;
