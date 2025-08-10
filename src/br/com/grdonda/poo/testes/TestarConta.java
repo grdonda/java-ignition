@@ -1,0 +1,24 @@
+package br.com.grdonda.poo.testes;
+
+import br.com.grdonda.poo.banco.Conta;
+import br.com.grdonda.poo.banco.Pessoa;
+
+public class TestarConta {
+
+    public static void main(String[] args) {
+        Pessoa titularGiovanni = new Pessoa();
+        titularGiovanni.setNome("Giovanni");
+        titularGiovanni.setIdade(30);
+        titularGiovanni.setCpf("123.456.789-00");
+
+        Conta contaGiovanni = new Conta(); // normal
+        contaGiovanni.setTitular(titularGiovanni);
+        contaGiovanni.setAgencia(1234);
+        contaGiovanni.setNumero(56789);
+
+        contaGiovanni.depositar(10_000);
+
+        System.out.println("\nConta de Giovanni:" + contaGiovanni.getTitular().getNome());
+        System.out.println("Saldo: " + contaGiovanni.getSaldo());
+    }
+}
