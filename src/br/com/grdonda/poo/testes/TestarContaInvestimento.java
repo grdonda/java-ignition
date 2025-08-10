@@ -1,5 +1,6 @@
 package br.com.grdonda.poo.testes;
 
+import br.com.grdonda.poo.banco.CaixaEletronico;
 import br.com.grdonda.poo.banco.ContaInvestimento;
 import br.com.grdonda.poo.banco.Pessoa;
 
@@ -15,7 +16,7 @@ public class TestarContaInvestimento {
         contaInvestimento.depositar(100);
         contaInvestimento.creditarRendimentos(2.5);
 
-        System.out.println("\nConta de investimento: " + contaInvestimento.getTitular().getNome());
-        System.out.println("Saldo investimento: " + contaInvestimento.getSaldo());
+        CaixaEletronico caixaEletronico = new CaixaEletronico();
+        caixaEletronico.imprimirSaldo(contaInvestimento);
     }
 }

@@ -1,5 +1,6 @@
 package br.com.grdonda.poo.testes;
 
+import br.com.grdonda.poo.banco.CaixaEletronico;
 import br.com.grdonda.poo.banco.Conta;
 import br.com.grdonda.poo.banco.Pessoa;
 
@@ -18,7 +19,7 @@ public class TestarConta {
 
         contaGiovanni.depositar(10_000);
 
-        System.out.println("\nConta de Giovanni:" + contaGiovanni.getTitular().getNome());
-        System.out.println("Saldo: " + contaGiovanni.getSaldo());
+        CaixaEletronico caixaEletronico = new CaixaEletronico();
+        caixaEletronico.imprimirSaldo(contaGiovanni);
     }
 }
