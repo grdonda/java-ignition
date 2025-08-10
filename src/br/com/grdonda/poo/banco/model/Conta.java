@@ -1,4 +1,6 @@
-package br.com.grdonda.poo.banco;
+package br.com.grdonda.poo.banco.model;
+
+import br.com.grdonda.poo.banco.enums.ContaEnum;
 
 import java.util.Objects;
 

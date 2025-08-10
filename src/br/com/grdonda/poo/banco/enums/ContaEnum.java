@@ -1,4 +1,4 @@
-package br.com.grdonda.poo.banco;
+package br.com.grdonda.poo.banco.enums;
 
 public enum ContaEnum {
 

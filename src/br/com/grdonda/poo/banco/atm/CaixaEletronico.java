@@ -1,4 +1,8 @@
-package br.com.grdonda.poo.banco;
+package br.com.grdonda.poo.banco.atm;
+
+import br.com.grdonda.poo.banco.model.Conta;
+import br.com.grdonda.poo.banco.model.ContaEspecial;
+import br.com.grdonda.poo.banco.model.ContaInvestimento;
 
 import java.util.Objects;
 
