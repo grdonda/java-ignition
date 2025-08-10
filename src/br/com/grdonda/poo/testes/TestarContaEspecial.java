@@ -1,8 +1,8 @@
 package br.com.grdonda.poo.testes;
 
-import br.com.grdonda.poo.banco.CaixaEletronico;
-import br.com.grdonda.poo.banco.ContaEspecial;
-import br.com.grdonda.poo.banco.Pessoa;
+import br.com.grdonda.poo.banco.atm.CaixaEletronico;
+import br.com.grdonda.poo.banco.model.ContaEspecial;
+import br.com.grdonda.poo.banco.model.Pessoa;
 
 public class TestarContaEspecial {
 
