@@ -1,0 +1,40 @@
+package br.com.grdonda.poo.banco.model;
+
+import br.com.grdonda.poo.banco.abstratas.Conta;
+import br.com.grdonda.poo.banco.interfaces.DocumentoEstornavel;
+import br.com.grdonda.poo.banco.interfaces.DocumentoPagavel;
+
+public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
+
+    private Pessoa pessoa;
+    private double valor;
+    private boolean estaPago = false;
+
+    public Boleto(Pessoa pessoa, double valor) {
+        this.pessoa = pessoa;
+        this.valor = valor;
+    }
+
+    @Override
+    public double getValorTotal() {
+        return this.valor;
+    }
+
+    @Override
+    public boolean estaPago() {
+        return this.estaPago;
+    }
+
+    @Override
+    public void quitarPagamento() {
+        this.estaPago = true;
+    }
+
+    @Override
+    public void estornarPagamento(DocumentoEstornavel documento, Conta conta) {
+        if(!documento.estaPago()){
+            throw new IllegalStateException("O documento não está pago!");
+        }
+        conta.depositar(documento.getValorTotal());
+    }
+}
