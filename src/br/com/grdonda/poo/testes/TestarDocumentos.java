@@ -7,6 +7,8 @@ import br.com.grdonda.poo.banco.model.Boleto;
 import br.com.grdonda.poo.banco.model.ContaCorrente;
 import br.com.grdonda.poo.banco.model.Holerite;
 
+import java.math.BigDecimal;
+
 public class TestarDocumentos {
 
     public static void main(String[] args) {
@@ -16,13 +18,13 @@ public class TestarDocumentos {
         Pessoa titular = PessoaFactory.criarPessoa("123.456.738-99", "Giovanni Donda", 41);
 
         ContaCorrente contaCorrente = new ContaCorrente(titular, 1234, 56789);
-        contaCorrente.depositar(50_000);
+        contaCorrente.depositar(new BigDecimal("50000"));
         caixaEletronico.imprimirSaldo(contaCorrente);
 
-        Boleto boleto = new Boleto(titular, 500);
+        Boleto boleto = new Boleto(titular, BigDecimal.valueOf(500));
         boleto.imprimirDados();
 
-        Holerite holerite = new Holerite(titular, contaCorrente, 100, 170);
+        Holerite holerite = new Holerite(titular, contaCorrente, BigDecimal.valueOf(100), 170);
         holerite.imprimirDados();
 
         caixaEletronico.pagar(boleto, contaCorrente);
