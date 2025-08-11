@@ -1,11 +1,12 @@
 package br.com.grdonda.poo.banco.model;
 
+import br.com.grdonda.poo.banco.abstratas.Pessoa;
 import br.com.grdonda.poo.banco.interfaces.DocumentoPagavel;
 
 public class Holerite implements DocumentoPagavel {
 
-    private Pessoa funcionario;
-    private ContaCorrente contaCorrente;
+    private final Pessoa funcionario;
+    private final ContaCorrente contaCorrente;
     boolean estaPago = false;
     double valorHora;
     int horasTrabalhadas;
@@ -18,7 +19,7 @@ public class Holerite implements DocumentoPagavel {
     }
 
     public double getTotalValorHorasTrabalhadas() {
-        return this.valorHora *  this.horasTrabalhadas;
+        return this.valorHora * this.horasTrabalhadas;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package br.com.grdonda.poo.banco.model;
 
 import br.com.grdonda.poo.banco.abstratas.Conta;
+import br.com.grdonda.poo.banco.abstratas.Pessoa;
 
 public class ContaInvestimento extends Conta {
 
@@ -12,7 +13,4 @@ public class ContaInvestimento extends Conta {
         double rendimento = this.getSaldo() * percentual / 100;
         this.depositar(rendimento);
     }
-
-    
-
 }
