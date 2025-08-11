@@ -16,7 +16,7 @@ public abstract class Pessoa {
     public Pessoa() {
     }
 
-    abstract void mostrarDados();
+    public abstract void mostrarDados();
 
     public String getNome() {
         return nome;
