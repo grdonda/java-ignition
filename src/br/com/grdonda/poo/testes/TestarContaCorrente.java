@@ -1,22 +1,17 @@
 package br.com.grdonda.poo.testes;
 
-import br.com.grdonda.poo.banco.atm.CaixaEletronico;
 import br.com.grdonda.poo.banco.abstratas.Conta;
+import br.com.grdonda.poo.banco.abstratas.Pessoa;
+import br.com.grdonda.poo.banco.atm.CaixaEletronico;
+import br.com.grdonda.poo.banco.factory.PessoaFactory;
 import br.com.grdonda.poo.banco.model.ContaCorrente;
-import br.com.grdonda.poo.banco.model.Pessoa;
 
 public class TestarContaCorrente {
 
     public static void main(String[] args) {
-        Pessoa titular = new Pessoa();
-        titular.setNome("Giovanni");
-        titular.setIdade(30);
-        titular.setCpf("123.456.789-00");
+        Pessoa titular = PessoaFactory.criarPessoa("123.456.278-99", "Giovanni Donda", 41);
 
-        Conta contaCC = new ContaCorrente(); // normal
-        contaCC.setTitular(titular);
-        contaCC.setAgencia(1234);
-        contaCC.setNumero(56789);
+        Conta contaCC = new ContaCorrente(titular, 1234, 56789); // normal
 
         contaCC.depositar(10_000);
 
