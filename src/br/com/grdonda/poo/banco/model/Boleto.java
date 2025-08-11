@@ -1,13 +1,15 @@
 package br.com.grdonda.poo.banco.model;
 
 import br.com.grdonda.poo.banco.abstratas.Conta;
+import br.com.grdonda.poo.banco.abstratas.Pessoa;
+import br.com.grdonda.poo.banco.exceptions.OperacoesException;
 import br.com.grdonda.poo.banco.interfaces.DocumentoEstornavel;
 import br.com.grdonda.poo.banco.interfaces.DocumentoPagavel;
 
 public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
 
-    private Pessoa pessoa;
-    private double valor;
+    private final Pessoa pessoa;
+    private final double valor;
     private boolean estaPago = false;
 
     public Boleto(Pessoa pessoa, double valor) {
@@ -32,8 +34,8 @@ public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
 
     @Override
     public void estornarPagamento(DocumentoEstornavel documento, Conta conta) {
-        if(!documento.estaPago()){
-            throw new IllegalStateException("O documento não está pago!");
+        if (!documento.estaPago()) {
+            throw new OperacoesException("O documento não está pago!");
         }
         conta.depositar(documento.getValorTotal());
     }

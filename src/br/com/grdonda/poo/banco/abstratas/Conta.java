@@ -1,7 +1,7 @@
 package br.com.grdonda.poo.banco.abstratas;
 
 import br.com.grdonda.poo.banco.enums.ContaEnum;
-import br.com.grdonda.poo.banco.model.Pessoa;
+import br.com.grdonda.poo.banco.exceptions.SaldoInsuficienteException;
 
 import java.util.Objects;
 
@@ -58,28 +58,28 @@ public abstract class Conta {
         return getSaldo();
     }
 
-    public void depositar(double valor) throws IllegalArgumentException {
+    public void depositar(double valor) {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
         this.saldo += valor;
     }
 
-    public void sacar(double valor) throws IllegalArgumentException {
+    public void sacar(double valor) {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
 
         if (getSaldoDisponivel() - valor < 0) {
-            throw new IllegalArgumentException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
+            throw new SaldoInsuficienteException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
         }
 
         this.saldo -= valor;
     }
 
-    public void sacar(double valor, double taxa) throws IllegalArgumentException {
+    public void sacar(double valor, double taxa) {
         this.sacar(valor + taxa);
     }
 
-    private void verificarSeOValorEhZeroOuNegativo(double valor, ContaEnum mensagem) throws IllegalArgumentException {
+    private void verificarSeOValorEhZeroOuNegativo(double valor, ContaEnum mensagem) {
         if (valor <= 0) {
-            throw new IllegalArgumentException(mensagem.getDescricao());
+            throw new SaldoInsuficienteException(mensagem.getDescricao());
         }
     }
 }

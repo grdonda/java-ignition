@@ -1,6 +1,7 @@
 package br.com.grdonda.poo.banco.atm;
 
 import br.com.grdonda.poo.banco.abstratas.Conta;
+import br.com.grdonda.poo.banco.exceptions.OperacoesException;
 import br.com.grdonda.poo.banco.interfaces.DocumentoPagavel;
 import br.com.grdonda.poo.banco.model.ContaEspecial;
 import br.com.grdonda.poo.banco.model.ContaInvestimento;
@@ -35,7 +36,7 @@ public class CaixaEletronico {
 
     public void pagar(DocumentoPagavel documento, Conta conta) throws IllegalStateException {
         if (documento.estaPago()) {
-            throw new IllegalStateException("Documento já está pago!");
+            throw new OperacoesException("Documento já está pago!");
         }
         conta.sacar(documento.getValorTotal());
         documento.quitarPagamento();
@@ -53,7 +54,7 @@ public class CaixaEletronico {
 
     public void estornar(DocumentoPagavel documento, Conta conta) {
         if (!documento.estaPago()) {
-            throw new IllegalStateException("Documento não está pago!");
+            throw new OperacoesException("Documento não está pago!");
         }
         conta.depositar(documento.getValorTotal());
     }
