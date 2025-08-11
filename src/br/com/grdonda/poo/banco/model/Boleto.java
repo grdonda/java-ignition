@@ -6,19 +6,21 @@ import br.com.grdonda.poo.banco.exceptions.OperacoesException;
 import br.com.grdonda.poo.banco.interfaces.DocumentoEstornavel;
 import br.com.grdonda.poo.banco.interfaces.DocumentoPagavel;
 
+import java.math.BigDecimal;
+
 public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
 
     private final Pessoa pessoa;
-    private final double valor;
+    private final BigDecimal valor;
     private boolean estaPago = false;
 
-    public Boleto(Pessoa pessoa, double valor) {
+    public Boleto(Pessoa pessoa, BigDecimal valor) {
         this.pessoa = pessoa;
         this.valor = valor;
     }
 
     @Override
-    public double getValorTotal() {
+    public BigDecimal getValorTotal() {
         return this.valor;
     }
 

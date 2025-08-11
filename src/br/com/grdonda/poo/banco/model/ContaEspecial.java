@@ -3,25 +3,27 @@ package br.com.grdonda.poo.banco.model;
 import br.com.grdonda.poo.banco.abstratas.Conta;
 import br.com.grdonda.poo.banco.abstratas.Pessoa;
 
+import java.math.BigDecimal;
+
 public class ContaEspecial extends Conta {
 
-    private double chequeEspecial = 1000;
+    private BigDecimal chequeEspecial = new BigDecimal("1000");
 
-    public ContaEspecial(Pessoa titular, int agencia, int numero, double chequeEspecial) {
+    public ContaEspecial(Pessoa titular, int agencia, int numero, BigDecimal chequeEspecial) {
         super(titular, agencia, numero);
         this.chequeEspecial = chequeEspecial;
     }
 
-    public double getChequeEspecial() {
+    public BigDecimal getChequeEspecial() {
         return this.chequeEspecial;
     }
 
-    public void setChequeEspecial(double novoLimite) {
+    public void setChequeEspecial(BigDecimal novoLimite) {
         this.chequeEspecial = novoLimite;
     }
 
     @Override
-    public double getSaldoDisponivel() {
-        return getSaldo() + this.chequeEspecial;
+    public BigDecimal getSaldoDisponivel() {
+        return getSaldo().add(this.chequeEspecial);
     }
 }

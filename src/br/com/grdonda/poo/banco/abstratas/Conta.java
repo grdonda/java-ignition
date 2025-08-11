@@ -3,6 +3,7 @@ package br.com.grdonda.poo.banco.abstratas;
 import br.com.grdonda.poo.banco.enums.ContaEnum;
 import br.com.grdonda.poo.banco.exceptions.SaldoInsuficienteException;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 public abstract class Conta {
@@ -10,13 +11,13 @@ public abstract class Conta {
     private Pessoa titular;
     private int agencia;
     private int numero;
-    private double saldo = 0;
+    private BigDecimal saldo = BigDecimal.ZERO;
 
     public Conta(Pessoa titular, int agencia, int numero) {
         Objects.requireNonNull(titular, ContaEnum.TITULAR_AUSENTE.getDescricao());
 
-        this.verificarSeOValorEhZeroOuNegativo(agencia, ContaEnum.CONTA_AGENCIA_INEXISTENTE);
-        this.verificarSeOValorEhZeroOuNegativo(numero, ContaEnum.CONTA_NUMERO_INEXISTENTE);
+        this.verificarSeOValorEhZeroOuNegativo(new BigDecimal(agencia), ContaEnum.CONTA_AGENCIA_INEXISTENTE);
+        this.verificarSeOValorEhZeroOuNegativo(new BigDecimal(numero), ContaEnum.CONTA_NUMERO_INEXISTENTE);
 
         this.titular = titular;
         this.agencia = agencia;
@@ -50,35 +51,35 @@ public abstract class Conta {
         this.numero = numero;
     }
 
-    public double getSaldo() {
+    public BigDecimal getSaldo() {
         return this.saldo;
     }
 
-    public double getSaldoDisponivel() {
+    public BigDecimal getSaldoDisponivel() {
         return getSaldo();
     }
 
-    public void depositar(double valor) {
+    public void depositar(BigDecimal valor) {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
-        this.saldo += valor;
+        this.saldo = this.saldo.add(valor);
     }
 
-    public void sacar(double valor) {
+    public void sacar(BigDecimal valor) {
         this.verificarSeOValorEhZeroOuNegativo(valor, ContaEnum.VALOR_NEGATIVO);
 
-        if (getSaldoDisponivel() - valor < 0) {
+        if (getSaldoDisponivel().subtract(valor).compareTo(BigDecimal.ZERO) < 0) {
             throw new SaldoInsuficienteException(ContaEnum.SALDO_INSUFICIENTE.getDescricao());
         }
 
-        this.saldo -= valor;
+        this.saldo = this.saldo.subtract(valor);
     }
 
-    public void sacar(double valor, double taxa) {
-        this.sacar(valor + taxa);
+    public void sacar(BigDecimal valor, BigDecimal taxa) {
+        this.sacar(valor.add(taxa));
     }
 
-    private void verificarSeOValorEhZeroOuNegativo(double valor, ContaEnum mensagem) {
-        if (valor <= 0) {
+    private void verificarSeOValorEhZeroOuNegativo(BigDecimal valor, ContaEnum mensagem) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new SaldoInsuficienteException(mensagem.getDescricao());
         }
     }

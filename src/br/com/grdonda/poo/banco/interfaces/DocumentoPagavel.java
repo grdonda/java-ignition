@@ -1,8 +1,10 @@
 package br.com.grdonda.poo.banco.interfaces;
 
+import java.math.BigDecimal;
+
 public interface DocumentoPagavel {
 
-    double getValorTotal();
+    BigDecimal getValorTotal();
 
     boolean estaPago();
 
